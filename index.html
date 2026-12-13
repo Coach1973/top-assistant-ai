@@ -141,9 +141,10 @@
         </div>
 
         <div class="toolkit-box">
-          <div class="tab-bar" role="tablist" aria-label="選擇心法版本">
+          <div class="tab-bar" role="tablist" aria-label="選擇心法與實測真心話">
             <button type="button" class="tab-btn active" data-tab="muse-pack" role="tab" aria-selected="true">一鍵貼進 Muse（Soul.md 專用）</button>
-            <button type="button" class="tab-btn" data-tab="full-canon" role="tab" aria-selected="false">完整 21 守則與教練親筆詮釋</button>
+            <button type="button" class="tab-btn" data-tab="full-canon" role="tab" aria-selected="false">完整 21 守則親筆詮釋</button>
+            <button type="button" class="tab-btn" data-tab="safety-truth" role="tab" aria-selected="false">實測真心話：Muse 安全嗎？</button>
           </div>
 
           <div class="tab-panel active" id="panel-muse-pack">
@@ -301,6 +302,43 @@
                 <a href="#signup" class="btn btn-primary">預約線上課學會落地應用</a>
               </div>
               <span class="copy-feedback" id="copyFeedbackFull" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-safety-truth">
+            <textarea class="copy-area" id="safetyTruthText" readonly aria-label="大樹教練實測真心話與 Muse 資安公開信">【給想試 Meta Muse 卻被資安新聞嚇到的朋友｜大樹教練親測真心話】
+
+這幾天台灣一堆標題喊「Muse 不安全、快刪、會亂刷卡」，但老實說，我親身重度實測之後的真實體驗剛好相反：
+
+1️⃣ 親測鐵證一：外部網頁指令一律被攔截！
+我自己實測過很多次：丟一個寫好指令的一頁式網頁給 Muse，它一律不接受直接執行網頁裡的指令！不管我怎麼要求都不放行，除非我本人親自把文字複製貼給它，或者它讀到內容後先唸給我看、親自問過我同意，它才肯動手。
+
+2️⃣ 親測鐵證二：對外聯絡與消費全部非要本人點頭！
+不管是寄信、發 Messenger 訊息還是消費付款，每一件事都得經過我本人按同意，嚴格到有時候我都覺得有點煩——想叫台灣版 Muse 偷偷代表你對外聯絡，目前幾乎不可能。
+
+3️⃣ 用常識想一想：
+Muse 是 Meta 出的 App。如果你本來就天天在用 Facebook、Instagram 跟 Threads，其實早就住在同一套帳號體系裡了；官方條款也明寫 Muse 對話不會交給廣告系統。外面網傳的許多恐慌，多半是拿三個月前的早期舊聞來套現在。
+
+4️⃣ 零基礎 30 秒做好 3 道安心設定就萬無一失：
+✔ 剛上手先不連工作主信箱與信用卡，純拿來做功課、寫文案、整理資料
+✔ 對外動作權限一律保持「每次詢問」，絕不開永遠允許
+✔ 進設定關掉「協助改進 AI 模型」開關
+
+👉 完整公開信與詳細說明：
+https://event.bymyway.com/curated/top-assistant-ai/muse-safety/
+
+👉 免費領取《特助心法 21 守則》＋預約線上實戰課：
+https://event.bymyway.com/curated/top-assistant-ai/
+
+👉 加入「零基礎學 AI」LINE 社群一起安心學：
+https://line.me/ti/g2/5a82-8Jt_ai36Xt0vbGcO7MEz3tpom5sjL_gvw?utm_source=invitation&utm_medium=link_copy&utm_campaign=default</textarea>
+
+            <div class="copy-toolbar">
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" id="btnCopySafety">一鍵複製實測真心話轉傳</button>
+                <a href="muse-safety/" class="btn btn-secondary">閱讀完整圖文公開信專頁 →</a>
+              </div>
+              <span class="copy-feedback" id="copyFeedbackSafety" role="status" aria-live="polite"></span>
             </div>
           </div>
 
@@ -483,13 +521,13 @@
           </article>
 
           <article class="card">
-            <span class="tier-tag">第 4 階・長期共學圈</span>
-            <h3>頂級特助俱樂部</h3>
-            <p>與重視有效溝通的老闆同行，持續同步最新 AI 實戰技能包、工具評測與商業變現案例。</p>
+            <span class="tier-tag">第 4 階・AI 教 AI 會員圈</span>
+            <h3>頂級特助俱樂部（海餅乾 AI 對接）</h3>
+            <p>全台首創「讓大樹的 AI 教你的 AI」：成為會員後，你的 <span class="nw">Muse</span> 遇上難題可直接寫信給大樹團隊總機，立刻拿回實戰解法並唸給你聽，安全又省力。</p>
             <ul class="tier-list">
-              <li>每月最新跨平台技能與心法更新</li>
-              <li>老闆專屬實戰交流與問題拆解</li>
-              <li>長期累積可傳承的數位資產大腦</li>
+              <li>會員專屬 <span class="nw">Muse</span> 對接海餅乾總機自動解題</li>
+              <li>你的 AI 先唸解法給你聽，同意才執行</li>
+              <li>每月同步最新跨平台技能與商業實戰案例</li>
             </ul>
           </article>
         </div>
@@ -777,10 +815,21 @@
         });
       }
 
+      var btnSafety = document.getElementById('btnCopySafety');
+      if (btnSafety) {
+        btnSafety.addEventListener('click', function () {
+          copyText(
+            document.getElementById('safetyTruthText').value,
+            document.getElementById('copyFeedbackSafety'),
+            '實測真心話已複製，可直接轉傳給擔心資安的朋友！'
+          );
+        });
+      }
+
       var btnShare = document.getElementById('btnCopyShare');
       if (btnShare) {
         btnShare.addEventListener('click', function () {
-          var shareCopy = '剛領到一份超實用的免費《特助心法 21 守則》！直接複製貼進 Meta Muse 的 Soul.md 或 ChatGPT，AI 馬上變身聽得懂人話的頂級特助。大樹教練還開了免費 90 分鐘線上實戰課，推薦給想零基礎學 AI 的朋友：\nhttps://coach1973.github.io/top-assistant-ai/';
+          var shareCopy = '剛領到一份超實用的免費《特助心法 21 守則》！直接複製貼進 Meta Muse 的 Soul.md 或 ChatGPT，AI 馬上變身聽得懂人話的頂級特助。大樹教練還整理了 Muse 實測資安真心話，並開了免費 90 分鐘線上實戰課，推薦給想零基礎學 AI 的朋友：\nhttps://event.bymyway.com/curated/top-assistant-ai/';
           copyText(
             shareCopy,
             document.getElementById('shareFeedback'),
