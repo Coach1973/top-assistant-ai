@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>給想試 Meta Muse 卻怕資安風險的朋友：大樹教練實測真心話與 3 招安心設定</title>
+  <meta name="description" content="網路上都在傳 Meta Muse 不安全、會亂寄信或亂刷卡？大樹教練重度實測結合最新官方機制，用大白話拆解 Muse 真實的權限限制，並教你 30 秒做完 3 招安心設定。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="給想試 Meta Muse 卻怕資安風險的朋友：大樹教練實測真心話" />
+  <meta property="og:description" content="其實 Muse 限制嚴格到你想逼它越權都不行！一封客觀、說真話的安心指南，附 3 招 30 秒安全設定。" />
+  <meta property="og:image" content="../edm/edm-horizontal.jpg" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23174334%22/><text x=%2250%22 y=%2268%22 font-size=%2254%22 text-anchor=%22middle%22 fill=%22%23FAF7F2%22 font-family=%22serif%22 font-weight=%22bold%22>信</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .letter-shell {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .letter-paper {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 44px 42px;
+      box-shadow: var(--shadow-md);
+    }
+    .letter-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      font-size: 20px;
+      color: var(--muted);
+      padding-bottom: 22px;
+      margin-bottom: 28px;
+      border-bottom: 2px solid var(--surface);
+    }
+    .letter-body {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      font-size: 21px;
+      line-height: 1.85;
+    }
+    .letter-body h2 {
+      font-size: clamp(25px, 2.6vw, 31px);
+      margin-top: 14px;
+      color: var(--primary);
+    }
+    .truth-quote {
+      padding: 22px 26px;
+      border-left: 5px solid var(--gold);
+      background: var(--gold-bg);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .letter-sign {
+      margin-top: 18px;
+      padding-top: 24px;
+      border-top: 2px solid var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .sign-name {
+      font-family: "Noto Serif TC", serif;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .sign-sub {
+      font-size: 20px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    @media (max-width: 600px) {
+      .letter-paper {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 固定頂部導覽列 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" id="brandTop" href="#">
+        <span class="brand-mark" aria-hidden="true">信</span>
+        <span class="nw">大樹教練・安心公開信</span>
+      </a>
+
+      <nav class="nav-links" aria-label="公開信導覽">
+        <a href="#truth">實測真相</a>
+        <a href="#rumors">新聞拆解</a>
+        <a href="#steps">3 招安心設定</a>
+        <a href="#share-letter">轉傳給朋友</a>
+        <a href="../" class="nav-cta">免費領《特助心法》</a>
+      </nav>
+
+      <button type="button" class="hamburger" id="menuToggle" aria-label="展開選單" aria-expanded="false">☰</button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#truth">大樹教練重度實測真相</a>
+      <a href="#rumors">外傳資安新聞到底在吵什麼</a>
+      <a href="#steps">30 秒完成 3 招安心設定</a>
+      <a href="#share-letter">一鍵複製這封信轉傳</a>
+      <a href="../plan/">檢視商業計畫書</a>
+      <a href="../" class="nav-cta">前往領取《特助心法》與線上課</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 第一屏標題區 -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">2026 年 12 月台灣實測觀察・不幫大廠護航，也不跟著恐慌</div>
+          <h1>給想試 <span class="nw">Meta Muse</span>，卻被資安新聞嚇到不敢裝的朋友</h1>
+          <p class="hero-lead">
+            這幾天台灣新聞與社群都在傳「Muse 不安全、快刪除、會偷個資亂刷卡」。但老實說，我親身重度實測之後的真實體會剛好相反：<strong>台灣版 Muse 的限制嚴格到幾乎綁手綁腳，想叫它越權做事根本不可能。</strong>
+          </p>
+          <div class="btn-row">
+            <a href="#letter" class="btn btn-primary">3 分鐘看完實測公開信</a>
+            <a href="#steps" class="btn btn-secondary">直接看 3 招安心設定</a>
+          </div>
+        </div>
+
+        <div class="hero-portrait-card">
+          <div class="hero-portrait-frame">
+            <img src="../images/coach-studio.webp" alt="大樹教練吳大樹商務形象照" width="1000" height="666" />
+          </div>
+          <div class="hero-portrait-caption">
+            <div class="hero-portrait-name"><span class="nw">大樹教練（吳大樹）</span></div>
+            <div class="hero-portrait-role">實話實說：用真實體驗與查證事實，幫零基礎朋友拿掉不必要的恐懼</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 公開信本文 -->
+    <section class="section" id="letter">
+      <div class="container letter-shell">
+        <article class="letter-paper">
+          <div class="letter-meta">
+            <span><strong>寫信人：</strong><span class="nw">大樹教練（吳大樹）</span></span>
+            <span><strong>撰寫日期：</strong>2026 年 12 月 13 日</span>
+            <span><strong>適用對象：</strong>正在觀望 <span class="nw">Meta Muse</span> 的零基礎朋友</span>
+          </div>
+
+          <div class="letter-body">
+            <p>親愛的零基礎學 AI 夥伴與好朋友們，你好：</p>
+
+            <p>
+              <span class="nw">Meta</span> 的個人 AI 代理 <span class="nw">Muse</span> 在 12 月 10 日正式開放台灣免費下載後，很多朋友興沖沖想試用，卻在新聞與 <span class="nw">Threads</span> 上看到一堆聳動標題：「會偷個資」「會亂刷卡」「快刪除」，嚇得完全不敢點開。
+            </p>
+
+            <p>
+              我寫這封信，不是要替 <span class="nw">Meta</span> 背書或推銷，而是希望用<strong>我自己每天真實操作後的親身體驗</strong>，加上最新查證過的系統運作事實，跟你說幾句最客觀的真心話。
+            </p>
+
+            <h2 id="truth">一、實話實說：台灣版 <span class="nw">Muse</span> 限制超嚴格，根本沒有傳說中那麼「失控」</h2>
+
+            <p>
+              很多標題把 <span class="nw">Muse</span> 講得好像一裝上去，它就會趁你睡覺自己去刷卡、自己寫信給客戶、自己傳訊息給朋友。
+            </p>
+
+            <div class="truth-quote">
+              真實情況剛好相反：我連自己強力要求它幫我直接寄信、發 Messenger 訊息或執行外部動作，它全部都會擋下來，每一件都非得跳出視窗等我本人按「同意」才肯放行——嚴格到有時候我都覺得有點煩！
+            </div>
+
+            <p>
+              為什麼會這樣？查證 <span class="nw">Meta</span> 公開架構就知道：<span class="nw">Muse</span> 替每個帳號配一台獨立雲端隔離電腦，外面還站著一道獨立的安全守門員（<span class="nw">Sentinel</span>）。凡是<strong>寄信、發訊息、消費付款、改動外部資料</strong>這種「收不回來」的動作，守門員預設一律攔截，AI 自己根本沒有權限越線，也看不到你真正的帳號密碼與卡號。
+            </p>
+
+            <p>
+              換句話說，<strong>想叫台灣版 <span class="nw">Muse</span> 偷偷代表你對外聯絡？老實說，目前幾乎不可能。</strong>它其實沒有外面想像得那麼「無所不能」，自然也沒有網傳那麼誇張的失控風險。
+            </p>
+
+            <h2 id="rumors">二、用最簡單的常識想一想，再看清新聞到底在吵什麼</h2>
+
+            <p>
+              第一，先回到一個最樸素的常識：<strong><span class="nw">Muse</span> 是 <span class="nw">Meta</span> 出的軟體。</strong>如果你手機裡本來就天天在滑 <span class="nw">Facebook</span>、<span class="nw">Instagram</span> 和 <span class="nw">Threads</span>，你早就住在 <span class="nw">Meta</span> 的帳號體系裡了；而且 <span class="nw">Meta</span> 官方條款也明寫，<span class="nw">Muse</span> 的對話與雲端電腦內容<strong>不會交給廣告系統投放廣告</strong>。如果這家公司真要賣你的個資，早在你用臉書和 IG 的時候就發生了，輪不到多裝一個 <span class="nw">Muse</span> 才出事。
+            </p>
+
+            <p>
+              第二，這幾天大家轉傳的恐慌文章，其實混雜了兩種完全不同的東西：
+            </p>
+
+            <ul class="cred-list" style="margin-top: 0;">
+              <li><strong>拿三個月前的早期舊聞當現在看：</strong>今年 9 月美國剛測試上線時，確實曾傳出內測問題與早期漏洞，但多數早已陸續修補並加嚴權限，拿早期舊聞直接套在 12 月的台灣版上並不公平。</li>
+              <li><strong>把「主動把所有鑰匙都交出去」的極端用法，講成裝 App 就會中獎：</strong>少數媒體提醒的「釣魚信偷藏隱藏指令」確實是 AI 時代要注意的新觀念，但前提是你<strong>主動把工作主信箱連進去、又把權限調成永遠自動放行</strong>。如果你一開始根本沒連信箱、沒綁信用卡，只拿它來做功課、寫文案、整理資料，這些事根本不會發生在你身上。</li>
+            </ul>
+
+            <h2 id="steps">三、最客觀的建議：不必恐慌，只要 30 秒做好這 3 道安全習慣</h2>
+
+            <p>
+              真正成熟的態度不是「因為怕車禍就一輩子不開車」，而是「繫好安全帶再上路」。零基礎新手裝好 <span class="nw">Muse</span> 後，只要花 30 秒守住下面三件事，就能非常安心地善用它給的免費額度：
+            </p>
+
+            <div class="grid-3" style="margin-top: 8px;">
+              <div class="card" style="padding: 22px;">
+                <div class="card-num">1</div>
+                <h3>先不連主信箱與信用卡</h3>
+                <p>剛上手時把 <span class="nw">Muse</span> 當成超強的純助手：查資料、整理長文、寫提案、做網頁與簡報，重要帳密與網銀永遠留在自己手裡。</p>
+              </div>
+              <div class="card" style="padding: 22px;">
+                <div class="card-num">2</div>
+                <h3>權限一律保持「每次詢問」</h3>
+                <p>只要涉及對外寄信、發文或消費，永遠保留最後一步讓你本人親眼看過再點確認，絕不貪圖方便開「永遠允許」。</p>
+              </div>
+              <div class="card" style="padding: 22px;">
+                <div class="card-num">3</div>
+                <h3>關閉模型訓練</h3>
+                <p>進設定裡的資料控管，把「協助改進 AI 模型」關掉即可；用不到的外部連線隨時撤回，掌控權 100% 在你手上。</p>
+              </div>
+            </div>
+
+            <p>
+              這波 AI 浪潮跑得很快，與其被過時的恐慌標題嚇退、眼睜睜看著別人把工作縮短成十分之一的時間，不如看清真實邊界、設好安全護欄，踏踏實實讓工具為你所用。
+            </p>
+
+            <p>
+              如果你已經裝好 <span class="nw">Muse</span>（或是任何你常用的 AI），想知道怎麼用 30 秒植入我的《特助心法 21 守則》、並在我接下來的免費 90 分鐘線上實戰課裡現場把安全設定與實作一次搞定，歡迎直接加入我們 300 多人的「零基礎學 AI」社群，一起安心前行！
+            </p>
+
+            <div class="letter-sign">
+              <div>
+                <div class="sign-name"><span class="nw">大樹教練（吳大樹）</span> 敬上</div>
+                <div class="sign-sub">海餅乾俱樂部創辦人・大樹教育顧問創辦人・零基礎學 AI 發起人</div>
+              </div>
+              <div class="btn-row">
+                <a href="https://line.me/ti/g2/5a82-8Jt_ai36Xt0vbGcO7MEz3tpom5sjL_gvw?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer" class="btn btn-line">加入「零基礎學 AI」LINE 社群</a>
+                <a href="../" class="btn btn-primary">領取《特助心法 21 守則》</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. 一鍵複製公開信轉傳區 -->
+    <section class="section section-alt" id="share-letter">
+      <div class="container letter-shell">
+        <div class="section-head">
+          <span class="section-kicker">給怕踩雷的朋友一顆定心丸</span>
+          <h2>一鍵複製這封公開信，直接轉傳給身邊還在觀望的朋友</h2>
+          <p class="section-desc">以下整理好適合直接貼上 LINE 群組或 Facebook 的精簡版全文，一按就能複製分享。</p>
+        </div>
+
+        <div class="toolkit-box">
+          <textarea class="copy-area" id="letterCopyText" readonly aria-label="給想試 Muse 卻怕資安風險的朋友精簡分享版">【給想試 Meta Muse 卻被資安新聞嚇到的朋友｜大樹教練實測真心話】
+
+這幾天台灣一堆標題喊「Muse 不安全、快刪、會亂刷卡」，但老實說，我親身重度實測後的真實感受剛好相反：
+
+1️⃣ 台灣版 Muse 限制其實非常嚴格：不管是寄信、發 Messenger 訊息還是消費，就算我本人強烈要求它直接送出，它都會擋下來等我按同意——嚴格到甚至有點煩！想叫它偷偷代表你對外聯絡，幾乎不可能。
+2️⃣ 用常識想一想：Muse 是 Meta 出的，如果你本來就天天用 FB、IG 跟 Threads，早就住在同一套帳號體系裡；而且官方明寫 Muse 對話不會交給廣告系統。網傳許多說法其實是拿三個月前的早期舊聞來嚇新手。
+3️⃣ 真正該做的不是恐慌刪 App，而是 30 秒做好 3 道安全習慣：
+✔ 新手先不連工作主信箱與信用卡，純用來做功課、寫文案、整理資料
+✔ 外部動作權限一律保持「每次詢問」，絕不開永遠允許
+✔ 進設定關掉「協助改進 AI 模型」開關
+
+看清邊界、設好護欄，零基礎一樣能安心享受這波 AI 紅利！
+
+👉 完整公開信與 3 招安心設定：
+https://coach1973.github.io/top-assistant-ai/muse-safety/
+
+👉 免費領取《特助心法 21 守則》＋預約 90 分鐘免費線上實戰課：
+https://coach1973.github.io/top-assistant-ai/
+
+👉 加入「零基礎學 AI」LINE 社群一起安心學：
+https://line.me/ti/g2/5a82-8Jt_ai36Xt0vbGcO7MEz3tpom5sjL_gvw?utm_source=invitation&utm_medium=link_copy&utm_campaign=default</textarea>
+
+          <div class="copy-toolbar">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="btnCopyLetter">一鍵複製公開信分享版</button>
+              <a href="../" class="btn btn-secondary">返回課程招生銷售頁</a>
+            </div>
+            <span class="copy-feedback" id="letterFeedback" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 固定四行頁尾 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-lines">
+        <div>本網頁由 AntiGravity AI 製作</div>
+        <div>出品人 <a href="https://www.bymyway.com/" target="_blank" rel="noopener noreferrer">大樹教練</a></div>
+        <div>友善連結 <a href="https://event.bymyway.com/curated/rongtree/" target="_blank" rel="noopener noreferrer">榮樹下</a></div>
+        <div><a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener noreferrer">顧問師天團・人才軍火庫</a></div>
+      </div>
+
+      <div class="footer-sub">
+        <span>大樹教育顧問・實事求是，安心學 AI（2026-12）</span>
+        <a href="../">← 返回《頂級特助》課程銷售頁</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var brand = document.getElementById('brandTop');
+      if (brand) {
+        brand.addEventListener('click', function (e) {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          setTimeout(function () {
+            if (window.scrollY > 2) window.scrollTo({ top: 0, behavior: 'instant' });
+          }, 700);
+        });
+      }
+
+      var toggle = document.getElementById('menuToggle');
+      var menu = document.getElementById('mobileMenu');
+      if (toggle && menu) {
+        toggle.addEventListener('click', function () {
+          var isOpen = menu.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          toggle.textContent = isOpen ? '✕' : '☰';
+        });
+        menu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            menu.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.textContent = '☰';
+          });
+        });
+      }
+
+      var btn = document.getElementById('btnCopyLetter');
+      var ta = document.getElementById('letterCopyText');
+      var fb = document.getElementById('letterFeedback');
+      if (btn && ta && fb) {
+        btn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(ta.value).then(function () {
+              fb.textContent = '公開信分享版已複製，可直接貼到 LINE 或 Facebook！';
+            }).catch(function () {
+              ta.select();
+              document.execCommand('copy');
+              fb.textContent = '公開信分享版已複製！';
+            });
+          } else {
+            ta.select();
+            document.execCommand('copy');
+            fb.textContent = '公開信分享版已複製！';
+          }
+        });
+      }
+    })();
+
+    /* 大樹網頁「不斷詞＋不留孤字」小程式（bigtree-web-guide/tools/nw.js） */
+    (function () {
+      var PAT = /\d{4}\/\d{1,2}(?:\/\d{1,2})?|(?:全球|全台|全國|亞洲|亞太)?第\s?\d+\s?(?:名|屆|期|位|次|梯)|(?:\d+\s?(?:金|銀|銅|佳作|優選|入選)\s?){2,}|\d[\d,.]*\s?(?:年代|年|月|日|位|名|家|張|間|屆|號|歲|萬|億|元|分鐘|小時|天|週|%|％|公里|公尺|個|項|場|次|人|件|本|部|座|所|期|堂|梯|席|樓|段|巷|弄)|[（(][^（）()]{1,12}[）)]|《[^《》]{1,16}》|「[^「」]{1,10}」|[A-Za-z][A-Za-z0-9.&'’\-]*(?:\s[A-Za-z0-9][A-Za-z0-9.&'’\-]*){0,3}/g;
+      var SKIP = 'script,style,noscript,textarea,input,select,code,pre,.nw,[data-no-nw]';
+      function wrapText(node) {
+        var t = node.nodeValue; PAT.lastIndex = 0; if (!PAT.test(t)) return; PAT.lastIndex = 0;
+        var f = document.createDocumentFragment(), last = 0, m;
+        while ((m = PAT.exec(t))) {
+          if (m[0].length < 2) continue;
+          f.appendChild(document.createTextNode(t.slice(last, m.index)));
+          var s = document.createElement('span'); s.className = 'nw'; s.textContent = m[0]; f.appendChild(s);
+          last = m.index + m[0].length;
+        }
+        f.appendChild(document.createTextNode(t.slice(last)));
+        node.parentNode.replaceChild(f, node);
+      }
+      var root = document.querySelector('main') || document.body;
+      root.querySelectorAll('*').forEach(function (el) {
+        if (el.closest(SKIP) || !/flex|grid/.test(getComputedStyle(el).display)) return;
+        [].slice.call(el.childNodes).forEach(function (c) {
+          if (c.nodeType === 3 && c.nodeValue.trim()) { var w0 = document.createElement('span'); c.parentNode.replaceChild(w0, c); w0.appendChild(c); }
+        });
+      });
+      var list = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+      while ((n = w.nextNode())) if (n.nodeValue.trim() && !n.parentElement.closest(SKIP)) list.push(n);
+      list.forEach(wrapText);
+      root.querySelectorAll('p,li,h1,h2,h3,h4,figcaption,dd,blockquote').forEach(function (el) {
+        if (el.closest(SKIP) || el.textContent.trim().length < 10) return;
+        var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), lastNode = null, x;
+        while ((x = tw.nextNode())) if (x.nodeValue.trim() && !x.parentElement.closest('.nw')) lastNode = x;
+        if (!lastNode) return;
+        var v = lastNode.nodeValue.replace(/\s+$/, ''), k = /[，。、；：！？」』）]$/.test(v) ? 5 : 4;
+        if (v.length <= k) return;
+        var s = document.createElement('span'); s.className = 'nw'; s.textContent = v.slice(-k);
+        lastNode.nodeValue = v.slice(0, -k); lastNode.parentNode.insertBefore(s, lastNode.nextSibling);
+      });
+      if (window.Intl && Intl.Segmenter) {
+        var st = document.createElement('style'); st.textContent = '.kz{word-break:keep-all;overflow-wrap:anywhere}'; document.head.appendChild(st);
+        var sg = new Intl.Segmenter('zh-Hant', { granularity: 'word' }), CJK = /[\u4e00-\u9fff]/;
+        var tw2 = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), L2 = [], q;
+        while ((q = tw2.nextNode())) if (CJK.test(q.nodeValue) && !q.parentElement.closest(SKIP + ',[aria-hidden="true"]')) L2.push(q);
+        L2.forEach(function (node) {
+          var f = document.createDocumentFragment(), prevWord = false, any = false;
+          for (var it of sg.segment(node.nodeValue)) {
+            var isW = it.isWordLike && CJK.test(it.segment);
+            if (isW && prevWord) { f.appendChild(document.createElement('wbr')); any = true; }
+            f.appendChild(document.createTextNode(it.segment)); prevWord = isW;
+          }
+          if (any) { var par = node.parentNode; par.replaceChild(f, node); par.classList.add('kz'); }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
